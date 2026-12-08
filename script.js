@@ -82,7 +82,7 @@
             };
         }
 
-        var kreci = false; // blokada na czas losowania
+        var kreci = false;
 
         function mashup()
         {
@@ -101,10 +101,9 @@
             sloty.forEach((s, i) =>
             {
                 const h = s.el.clientHeight;
-                const czas = 1500 + i * 1000;   // każdy kolejny slot kręci się dłużej
-                const ilosc = 12 + i * 4;      // i ma dłuższą taśmę
+                const czas = 1500 + i * 1000;
+                const ilosc = 12 + i * 4;
 
-                // taśma: na indeksie 0 wynik, niżej losowe opcje
                 const tasma = document.createElement("div");
                 tasma.className = "tasma";
 
@@ -119,17 +118,15 @@
                 s.el.innerText = "";
                 s.el.appendChild(tasma);
 
-                // start: widać ostatnią pozycję taśmy
                 tasma.style.transform = "translateY(" + (-(ilosc - 1) * h) + "px)";
-                tasma.offsetHeight; // wymuszenie reflow, żeby transition ruszył
+                tasma.offsetHeight;
 
-                // zjazd w dół do wyniku, z wyhamowaniem na końcu
                 tasma.style.transition = "transform " + czas + "ms cubic-bezier(0.15, 0.6, 0.2, 1)";
                 tasma.style.transform = "translateY(0)";
 
                 setTimeout(() =>
                 {
-                    s.el.innerText = s.wynik; // sprzątamy taśmę, zostaje zwykły tekst
+                    s.el.innerText = s.wynik;
                     if (i === sloty.length - 1) kreci = false;
                 }, czas + 70);
             });
